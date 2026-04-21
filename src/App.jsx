@@ -1,3 +1,5 @@
+import BottomNav from './components/BottomNav'
+import InstallPrompt from './components/InstallPrompt'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from './hooks/useAuth'
 import AuthPage from './pages/AuthPage'
@@ -49,6 +51,8 @@ export default function App() {
         <Route path="/wallet" element={<ProtectedRoute><WalletPage /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
+      <InstallPrompt />
+      <BottomNav />
     </BrowserRouter>
   )
 }
